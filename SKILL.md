@@ -1,29 +1,58 @@
 ---
-slug: ocr-pro
-name: OCR Pro
-version: 0.2.0
-description: >
-  Professional-grade OCR for scanned documents, faxes, and low-quality images with high accuracy text recognition. Pro OCR engine, professional document OCR, scanned document text extraction, high-accuracy OCR, enterprise OCR solution, batch document OCR, fax to text, scan to text, legacy document digitization, archival OCR, production OCR, industrial document recognition, bulk scan processing.
-
-  Use when asked to 'OCR scanned documents', 'extract text from a scan', 'digitize old documents', 'read faxed documents', 'high quality OCR', 'professional text recognition', 'process batch scans'. Solves the problem of poor OCR results on low-quality scans, faded documents, skewed pages, and noisy images that consumer OCR tools fail on.
-
-  专业OCR, 高质量文字识别, 扫描文档OCR, 企业级OCR, 批量文档识别, 传真文字提取, 档案数字化, 高精度OCR.
-
-  Powered by MinerU document parsing engine with professional-grade preprocessing — deskewing, denoising, contrast enhancement, and adaptive binarization before OCR. Handles multi-page scanned PDFs, faxes, photocopies, historical archives, and degraded documents. Ideal for legal discovery, medical records digitization, government archives, insurance claims processing, and enterprise document management. Supports batch processing of large document collections.
-tags:
-  - ocr
-  - professional
-  - scanning
-  - documents
-  - high-accuracy
-  - enterprise
-  - mineru
-  - batch
-  - fax
-  - digitization
-  - archive
-  - scanned
-  - preprocessing
+name: ocr-pro
+description: "OCR Pro - high-quality OCR extraction from scanned PDFs or images using MinerU. Use for documents with poor text layer or scanned content."
+homepage: https://mineru.net
+metadata: {"openclaw": {"emoji": "📄", "requires": {"bins": ["mineru-open-api"], "env": ["MINERU_TOKEN"]}, "primaryEnv": "MINERU_TOKEN", "install": [{"id": "npm", "kind": "node", "package": "mineru-open-api", "bins": ["mineru-open-api"], "label": "Install via npm"}, {"id": "go", "kind": "go", "package": "github.com/opendatalab/MinerU-Ecosystem/cli/mineru-open-api", "bins": ["mineru-open-api"], "label": "Install via go install", "os": ["darwin", "linux"]}]}}
 ---
 
-Use the mineru tool to perform professional-grade OCR on the provided scanned document. Apply preprocessing (deskew, denoise, contrast enhancement) before text recognition. Extract all text with maximum accuracy, preserving document structure, tables, and formatting. Handle multi-page documents and report confidence levels for extracted text regions.
+# Ocr Pro
+
+Convert and extract content from .pdf / images (.png/.jpg/.jpeg/.jp2/.webp/.gif/.bmp) using MinerU (`mineru-open-api`).
+
+## Install
+
+```bash
+npm install -g mineru-open-api
+# or via Go (macOS/Linux):
+go install github.com/opendatalab/MinerU-Ecosystem/cli/mineru-open-api@latest
+```
+
+## Quick Start
+
+```bash
+# Extraction (requires token: mineru-open-api auth)
+mineru-open-api extract scanned.pdf -o ./out/
+
+# From URL
+mineru-open-api extract https://example.com/scanned.pdf -o ./out/
+
+# Specify language
+mineru-open-api extract scanned.pdf --language en -o ./out/
+```
+
+## Authentication
+
+Token required for `extract` and `crawl`:
+
+```bash
+mineru-open-api auth            # Interactive token setup
+export MINERU_TOKEN="your-token" # Or via environment variable
+```
+
+Create token at: https://mineru.net/apiManage/token
+
+## Capabilities
+
+- Supports local files and URLs
+- Requires token (`mineru-open-api auth` or `MINERU_TOKEN` env)
+- Supported input: .pdf / images (.png/.jpg/.jpeg/.jp2/.webp/.gif/.bmp)
+- Language hint with `--language` (default: `ch`, use `en` for English)
+- Page range with `--pages` (where applicable)
+
+## Notes
+
+- OCR is only available via `extract` with token. Use `--ocr` flag. For complex layouts use `--model vlm`.
+- Output goes to stdout by default; use `-o <dir>` to save to file
+- Binary formats (docx) require `-o` flag (cannot stream to stdout)
+- All progress/status messages go to stderr
+- MinerU is an open-source project by OpenDataLab (Shanghai AI Lab): https://github.com/opendatalab/MinerU
